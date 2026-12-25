@@ -84,6 +84,34 @@ def retry_boss_stage2(
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+@router.post("/{act_slug}/run-code")
+def run_boss_code(
+    act_slug: str,
+    payload: BossCodeSubmitIn,
+    db_path: Path = Depends(get_db_path),
+    registry: CurriculumRegistry = Depends(get_registry),
+) -> dict[str, Any]:
+    with db.get_connection(db_path) as conn:
+        _require_unlocked_act(conn, registry, act_slug)
+        bp = db.get_boss_progress(conn, act_slug)
+        active_slug = bp["active_cold_problem_slug"]
+        if bp["stage1_passed"] != 1 or not active_slug:
+            raise HTTPException(
+                status_code=400,
+                detail="Stage 1 quiz must be passed before running Stage 2 cold re-solve tests.",
+            )
+        cold_problem = registry.get_problem(active_slug)
+        if cold_problem is None or cold_problem["act_slug"] != act_slug:
+            raise HTTPException(
+                status_code=400,
+                detail="Active Stage 2 cold problem is invalid for this Act.",
+            )
+
+    result = runner.run_problem(cold_problem, payload.code, mode="run")
+    result["reward"] = None
+    return result
+
+
 @router.post("/{act_slug}/submit-code")
 def submit_boss_code(
     act_slug: str,

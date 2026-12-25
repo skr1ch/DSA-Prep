@@ -43,7 +43,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   } catch {
     throw new ApiError(
       0,
-      "Cannot reach local Codex Forge server. Verify the backend is running on port 8000."
+      "Cannot reach local Codex Forge server. Verify the backend is running on port 8765."
     );
   }
 
@@ -208,6 +208,16 @@ export const api = {
     return request<BossRetryStage2Response>(
       `/api/boss/${encodeURIComponent(actSlug)}/retry-stage2`,
       { method: "POST" }
+    );
+  },
+
+  runBossCode(actSlug: string, code: string): Promise<RunResponse> {
+    return request<RunResponse>(
+      `/api/boss/${encodeURIComponent(actSlug)}/run-code`,
+      {
+        method: "POST",
+        body: JSON.stringify({ code }),
+      }
     );
   },
 

@@ -89,7 +89,7 @@ All fonts are bundled locally inside `frontend/dist` via `@fontsource` (zero Goo
 
 ## 6. Monaco Editor Theme (`drafting-monograph`)
 
-Configured strictly from locally bundled ESM workers (`frontend/src/lib/monaco.ts`) with live font-size sync (`12px`–`20px`) from Settings:
+Configured strictly from locally bundled ESM workers (`frontend/src/lib/monaco.ts`) with live font-size sync (`13px`–`18px`) from Settings:
 
 - **Editor Canvas:** `#FCFBF8` background, `#F6F5F0` gutter, `#181A1F` foreground, `#EAE8E0` active line highlight, `#DBEAFE` selection, `#1D4ED8` caret.
 - **Syntax Palette:** Cobalt bold keywords (`#1D4ED8`), forest italic comments (`#15803D`), ochre strings (`#B45309`), warm rust numerals (`#9A3412`), deep cobalt types (`#1E40AF`), vermilion invalids (`#DC2626`).

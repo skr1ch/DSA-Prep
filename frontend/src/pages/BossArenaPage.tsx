@@ -242,7 +242,7 @@ export function BossArenaPage() {
     setRunError(null);
     setLastAction("run");
     try {
-      const res = await api.runProblemCode(coldProblem.slug, code, "run");
+      const res = await api.runBossCode(actSlug, code);
       setRunResult(res);
     } catch (err) {
       setRunError(
@@ -251,7 +251,7 @@ export function BossArenaPage() {
     } finally {
       setRunning(false);
     }
-  }, [coldProblem, running, submitting, code]);
+  }, [actSlug, coldProblem, running, submitting, code]);
 
   const handleSubmitColdSolve = useCallback(async () => {
     if (!coldProblem || running || submitting) return;

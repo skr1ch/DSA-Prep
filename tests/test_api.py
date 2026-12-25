@@ -454,6 +454,56 @@ def test_boss_recall_locking_stage1_resume_guard_and_stage2_clear(client: TestCl
     assert camp["acts"][0]["boss_passed"] is True
 
 
+def test_boss_stage2_run_code_preserves_saved_problem_draft(client: TestClient) -> None:
+    registry = get_curriculum()
+    act = registry.get_act("arrays-hashing")
+    assert act is not None
+
+    # Locked act -> 403
+    assert (
+        client.post("/api/boss/arrays-hashing/run-code", json={"code": "pass"}).status_code
+        == 403
+    )
+
+    # Enable Free Roam, but before Stage 1 pass -> 400
+    client.post("/api/settings", json={"free_roam": True})
+    pre_run = client.post("/api/boss/arrays-hashing/run-code", json={"code": "pass"})
+    assert pre_run.status_code == 400
+
+    # Pass Stage 1 quiz to assign an active cold problem
+    correct_answers = [q["correct_index"] for q in act["boss_quiz"]]
+    pass_quiz = client.post("/api/boss/arrays-hashing/quiz", json={"answers": correct_answers})
+    assert pass_quiz.status_code == 200
+    cold_slug = pass_quiz.json()["active_cold_problem_slug"]
+    assert cold_slug is not None
+
+    cold_prob = registry.get_problem(cold_slug)
+    assert cold_prob is not None
+
+    # Save a distinct problem draft in SQLite prior to Boss Stage 2 Run Tests
+    saved_draft = "# saved problem IDE draft that must not be overwritten\n"
+    assert (
+        client.post(f"/api/problems/{cold_slug}/draft", json={"code": saved_draft}).status_code
+        == 200
+    )
+
+    # Run visible tests through Boss Stage 2 endpoint using different code
+    boss_run = client.post(
+        "/api/boss/arrays-hashing/run-code",
+        json={"code": cold_prob["solution"]["code"]},
+    )
+    assert boss_run.status_code == 200
+    br_data = boss_run.json()
+    assert br_data["status"] == "accepted"
+    assert br_data["passed_count"] == len(cold_prob["visible_tests"])
+    assert br_data["reward"] is None
+
+    # Existing problem_progress.code_draft must remain completely untouched
+    detail = client.get(f"/api/problems/{cold_slug}").json()
+    assert detail["code_draft"] == saved_draft
+    assert detail["status"] == "unstarted"
+
+
 def test_spa_static_serving_and_api_404(tmp_path: Path) -> None:
     dist_dir = tmp_path / "dist"
     assets_dir = dist_dir / "assets"
