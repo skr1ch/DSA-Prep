@@ -776,7 +776,7 @@ def _run_forge_drill_payload(payload: dict[str, Any]) -> dict[str, Any]:
             sys.stdout = case_stdout
             t0 = time.perf_counter_ns()
             try:
-                exec(compile(tc_code, test_filename, "exec"), user_ns, {})
+                exec(compile(tc_code, test_filename, "exec"), dict(user_ns))
                 runtime_ms = round((time.perf_counter_ns() - t0) / 1_000_000.0, 3)
                 passed_count += 1
                 results.append(

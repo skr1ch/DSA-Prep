@@ -892,3 +892,42 @@ class Solution:
     assert res_exit["status"] == "runtime_error"
     assert "SystemExit" in (res_exit["results"][0]["error"] or "")
 
+
+def test_forge_drill_inner_scope_comprehension_and_per_test_isolation():
+    lesson = {
+        "slug": "forge-02-comprehensions",
+        "tests": [
+            {
+                "name": "Local var in generator, comprehension, lambda, and nested def",
+                "code": (
+                    "out = make_grid(3, 4)\n"
+                    "assert all(out[i] is not out[j] for i in range(3) for j in range(i + 1, 3))\n"
+                    "assert [len(out[i]) for i in range(3)] == [4, 4, 4]\n"
+                    "check = lambda idx: out[idx][0] == 0\n"
+                    "assert check(0)\n"
+                    "def helper():\n"
+                    "    return len(out)\n"
+                    "assert helper() == 3\n"
+                ),
+            },
+            {
+                "name": "Per-test namespace isolation",
+                "code": (
+                    "assert 'out' not in globals()\n"
+                    "assert 'helper' not in globals()\n"
+                    "assert make_grid(1, 2) == [[0, 0]]\n"
+                ),
+            },
+        ],
+    }
+    code = """
+def make_grid(rows: int, cols: int) -> list[list[int]]:
+    return [[0] * cols for _ in range(rows)]
+"""
+    res = run_forge_drill(lesson, code)
+    validated = RunResponse.model_validate(res)
+    assert validated.status == "accepted"
+    assert validated.passed_count == 2
+    assert validated.total_count == 2
+
+
