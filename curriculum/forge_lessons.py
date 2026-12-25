@@ -5,6 +5,621 @@ from typing import Any
 FORGE_LESSONS: list[dict[str, Any]] = [
     {
         "order": 1,
+        "slug": "python-basics-variables",
+        "title": "Python Basics: Variables, Types & Operators",
+        "summary": "Indentation rules, dynamic variables, int/float/str/bool/None, arithmetic operators, and f-strings.",
+        "monograph": (
+            "Python uses **indentation (4 spaces)** instead of curly braces to group code blocks, and no semicolons "
+            "at the end of lines. A variable is created the moment you assign a value with `=`, with no type keyword "
+            "required: `age = 24`, `name = \"Ada\"`, `ready = True`, `empty = None`.\n\n"
+            "The core primitive types are `int` (arbitrary-precision integers), `float` (decimals), `str` (text in "
+            "single or double quotes), `bool` (`True` / `False`, capitalized), and `None` (represents no value).\n\n"
+            "Standard math operators work as expected: `+`, `-`, `*`, `/` (always produces a `float`, e.g., `6 / 2 == 3.0`), "
+            "`//` (integer floor division, `7 // 2 == 3`), `%` (remainder/modulo, `7 % 2 == 1`), and `**` (exponentiation, "
+            "`2 ** 3 == 8`). Use **f-strings** (`f\"Hello, {name}!\"`) to embed expressions cleanly inside text, and `#` "
+            "for single-line comments."
+        ),
+        "comparison_note": (
+            "Key syntax mental model: `=` assigns a value to a variable name, while `==` checks equality. Booleans are "
+            "capitalized (`True`, `False`) and null is `None`. Indentation is part of the syntax—every line inside a "
+            "function or block must align cleanly with 4 spaces."
+        ),
+        "syntax_reference": (
+            "# Variables & primitive types (no type keyword needed)\n"
+            "count = 10                 # int\n"
+            "price = 19.5               # float\n"
+            'label = "codex"            # str\n'
+            "active = True              # bool (capitalized)\n"
+            "result = None              # absence of value\n"
+            "\n"
+            "# Arithmetic operators\n"
+            "q_float = 7 / 2            # 3.5\n"
+            "q_int = 7 // 2             # 3\n"
+            "rem = 7 % 2                # 1\n"
+            "power = 2 ** 5             # 32\n"
+            "\n"
+            "# String formatting with f-strings\n"
+            'msg = f"{label}: {count} items"\n'
+        ),
+        "xp": 40,
+        "starter_code": (
+            "def greet(name: str) -> str:\n"
+            '    """Return the greeting "Hello, <name>!" using an f-string."""\n'
+            "    pass\n"
+            "\n"
+            "\n"
+            "def rectangle_area(width: int, height: int) -> int:\n"
+            '    """Return the area of a rectangle (width * height)."""\n'
+            "    pass\n"
+            "\n"
+            "\n"
+            "def is_even(n: int) -> bool:\n"
+            '    """Return True if n is evenly divisible by 2, else False."""\n'
+            "    pass\n"
+            "\n"
+            "\n"
+            "def split_minutes(total_minutes: int) -> tuple[int, int]:\n"
+            '    """Return (hours, remaining_minutes) using // and %."""\n'
+            "    pass\n"
+        ),
+        "solution_code": (
+            "def greet(name: str) -> str:\n"
+            '    return f"Hello, {name}!"\n'
+            "\n"
+            "\n"
+            "def rectangle_area(width: int, height: int) -> int:\n"
+            "    return width * height\n"
+            "\n"
+            "\n"
+            "def is_even(n: int) -> bool:\n"
+            "    return n % 2 == 0\n"
+            "\n"
+            "\n"
+            "def split_minutes(total_minutes: int) -> tuple[int, int]:\n"
+            "    return (total_minutes // 60, total_minutes % 60)\n"
+        ),
+        "tests": [
+            {
+                "name": "greet builds an f-string greeting",
+                "description": "Formats name into Hello, <name>!.",
+                "code": (
+                    'assert greet("Ada") == "Hello, Ada!"\n'
+                    'assert greet("Python") == "Hello, Python!"\n'
+                ),
+            },
+            {
+                "name": "rectangle_area multiplies dimensions",
+                "description": "Computes width * height including zero.",
+                "code": (
+                    "assert rectangle_area(4, 5) == 20\n"
+                    "assert rectangle_area(0, 9) == 0\n"
+                ),
+            },
+            {
+                "name": "is_even checks modulo 2",
+                "description": "Handles positive, zero, and negative integers.",
+                "code": (
+                    "assert is_even(4) is True\n"
+                    "assert is_even(7) is False\n"
+                    "assert is_even(0) is True\n"
+                    "assert is_even(-6) is True\n"
+                ),
+            },
+            {
+                "name": "split_minutes uses // and %",
+                "description": "Splits total minutes into (hours, minutes).",
+                "code": (
+                    "assert split_minutes(135) == (2, 15)\n"
+                    "assert split_minutes(60) == (1, 0)\n"
+                    "assert split_minutes(45) == (0, 45)\n"
+                ),
+            },
+        ],
+    },
+    {
+        "order": 2,
+        "slug": "control-flow-conditionals",
+        "title": "Control Flow: if, elif, else & Booleans",
+        "summary": "Branching with if/elif/else, comparison chaining, logical words (and/or/not), and inline expressions.",
+        "monograph": (
+            "Conditionals branch execution using `if`, `elif` (short for \"else if\"), and `else`, each followed by a "
+            "colon `:` and an indented 4-space block. Parentheses around the condition are unnecessary.\n\n"
+            "Python uses plain English words for boolean logic: `and`, `or`, and `not` (never `&&`, `||`, or `!`). "
+            "Comparison operators (`==`, `!=`, `<`, `<=`, `>`, `>=`) can be **chained naturally**: `0 <= score <= 100` "
+            "evaluates both bounds in one readable expression.\n\n"
+            "Every Python value also has a truth value in an `if` check: `0`, `0.0`, `\"\"`, `[]`, `{}`, `set()`, and "
+            "`None` are **falsy**; almost everything else is **truthy**. For short two-branch values, Python offers a "
+            "single-line conditional expression: `result = a if condition else b`."
+        ),
+        "comparison_note": (
+            "Key syntax mental model: Don't forget the colon `:` at the end of `if`, `elif`, and `else` lines. Always "
+            "check `is None` / `is not None` when testing for `None`, and remember `elif` stops checking the rest of "
+            "the chain as soon as one branch matches."
+        ),
+        "syntax_reference": (
+            "score = 84\n"
+            "if score >= 90:\n"
+            '    grade = "A"\n'
+            "elif score >= 80:\n"
+            '    grade = "B"\n'
+            "else:\n"
+            '    grade = "C"\n'
+            "\n"
+            "# Chained comparisons & plain-English logic\n"
+            "valid = 0 <= score <= 100 and not False\n"
+            "\n"
+            "# Inline conditional expression\n"
+            'status = "pass" if score >= 60 else "fail"\n'
+        ),
+        "xp": 40,
+        "starter_code": (
+            "def classify_number(n: int) -> str:\n"
+            '    """Return "positive" if n > 0, "negative" if n < 0, or "zero" if n == 0."""\n'
+            "    pass\n"
+            "\n"
+            "\n"
+            "def grade_letter(score: int) -> str:\n"
+            '    """Return "A" (>=90), "B" (>=80), "C" (>=70), "D" (>=60), or "F" (<60)."""\n'
+            "    pass\n"
+            "\n"
+            "\n"
+            "def in_bounds(x: int, low: int, high: int) -> bool:\n"
+            '    """Return True if low <= x <= high (inclusive on both ends)."""\n'
+            "    pass\n"
+            "\n"
+            "\n"
+            "def safe_divide(a: float, b: float) -> float | None:\n"
+            '    """Return a / b if b != 0, otherwise return None."""\n'
+            "    pass\n"
+        ),
+        "solution_code": (
+            "def classify_number(n: int) -> str:\n"
+            "    if n > 0:\n"
+            '        return "positive"\n'
+            "    elif n < 0:\n"
+            '        return "negative"\n'
+            '    return "zero"\n'
+            "\n"
+            "\n"
+            "def grade_letter(score: int) -> str:\n"
+            "    if score >= 90:\n"
+            '        return "A"\n'
+            "    elif score >= 80:\n"
+            '        return "B"\n'
+            "    elif score >= 70:\n"
+            '        return "C"\n'
+            "    elif score >= 60:\n"
+            '        return "D"\n'
+            '    return "F"\n'
+            "\n"
+            "\n"
+            "def in_bounds(x: int, low: int, high: int) -> bool:\n"
+            "    return low <= x <= high\n"
+            "\n"
+            "\n"
+            "def safe_divide(a: float, b: float) -> float | None:\n"
+            "    return None if b == 0 else a / b\n"
+        ),
+        "tests": [
+            {
+                "name": "classify_number distinguishes sign",
+                "description": "Returns positive, negative, or zero.",
+                "code": (
+                    'assert classify_number(5) == "positive"\n'
+                    'assert classify_number(-3) == "negative"\n'
+                    'assert classify_number(0) == "zero"\n'
+                ),
+            },
+            {
+                "name": "grade_letter maps score thresholds",
+                "description": "Verifies exact boundary values 90, 80, 70, 60, and below.",
+                "code": (
+                    'assert grade_letter(95) == "A"\n'
+                    'assert grade_letter(90) == "A"\n'
+                    'assert grade_letter(80) == "B"\n'
+                    'assert grade_letter(70) == "C"\n'
+                    'assert grade_letter(60) == "D"\n'
+                    'assert grade_letter(59) == "F"\n'
+                ),
+            },
+            {
+                "name": "in_bounds checks inclusive range",
+                "description": "Tests inside, boundary, and outside values.",
+                "code": (
+                    "assert in_bounds(5, 1, 10) is True\n"
+                    "assert in_bounds(1, 1, 10) is True\n"
+                    "assert in_bounds(10, 1, 10) is True\n"
+                    "assert in_bounds(0, 1, 10) is False\n"
+                    "assert in_bounds(11, 1, 10) is False\n"
+                ),
+            },
+            {
+                "name": "safe_divide guards zero denominator",
+                "description": "Returns None on zero and float quotient otherwise.",
+                "code": (
+                    "assert safe_divide(10, 2) == 5.0\n"
+                    "assert safe_divide(7, 0) is None\n"
+                    "assert safe_divide(0, 5) == 0.0\n"
+                ),
+            },
+        ],
+    },
+    {
+        "order": 3,
+        "slug": "loops-range-iteration",
+        "title": "Loops: for, while, range & Accumulation",
+        "summary": "Iterating directly over elements, generating numeric sequences with range(), while loops, break, and continue.",
+        "monograph": (
+            "Python `for` loops iterate **directly over items** in a sequence (`for x in nums:`) rather than requiring "
+            "manual index counters. When you do need a sequence of integers, use `range()`:\n\n"
+            "- `range(5)` yields `0, 1, 2, 3, 4` (always stops **before** the end value)\n"
+            "- `range(1, 6)` yields `1, 2, 3, 4, 5`\n"
+            "- `range(5, 0, -1)` yields `5, 4, 3, 2, 1` (negative step counts down)\n\n"
+            "Use a `while condition:` loop when you don't know the iteration count upfront (like advancing pointers or "
+            "shrinking a value until it reaches zero). Inside either loop, `break` exits the loop immediately and "
+            "`continue` skips straight to the next iteration. A core DSA habit is the **accumulator pattern**: initialize "
+            "a result (`total = 0`, `out = []`) before the loop and update it on each step."
+        ),
+        "comparison_note": (
+            "Key syntax mental model: `range(start, stop)` is half-open `[start, stop)`—it includes `start` and excludes "
+            "`stop`. So looping from `1` through `n` inclusive requires `range(1, n + 1)`. In `while` loops, always make "
+            "sure your loop variable moves toward the exit condition to avoid infinite loops."
+        ),
+        "syntax_reference": (
+            "# Loop directly over elements\n"
+            "total = 0\n"
+            "for x in [3, 5, 2]:\n"
+            "    total += x             # 10\n"
+            "\n"
+            "# Loop with range(start, stop, step)\n"
+            "for i in range(1, 5):      # 1, 2, 3, 4\n"
+            "    pass\n"
+            "\n"
+            "# While loop with early exit\n"
+            "n = 3\n"
+            "while n > 0:\n"
+            "    n -= 1\n"
+        ),
+        "xp": 40,
+        "starter_code": (
+            "def sum_to_n(n: int) -> int:\n"
+            '    """Return the sum of integers from 1 through n inclusive (0 if n <= 0)."""\n'
+            "    pass\n"
+            "\n"
+            "\n"
+            "def count_positives(nums: list[int]) -> int:\n"
+            '    """Count how many elements in nums are strictly greater than 0."""\n'
+            "    pass\n"
+            "\n"
+            "\n"
+            "def countdown(start: int) -> list[int]:\n"
+            '    """Return a list counting down from start to 1 (empty list if start <= 0)."""\n'
+            "    pass\n"
+            "\n"
+            "\n"
+            "def first_multiple(nums: list[int], k: int) -> int | None:\n"
+            '    """Return the first number in nums divisible by k, or None if none exists."""\n'
+            "    pass\n"
+        ),
+        "solution_code": (
+            "def sum_to_n(n: int) -> int:\n"
+            "    total = 0\n"
+            "    for i in range(1, n + 1):\n"
+            "        total += i\n"
+            "    return total\n"
+            "\n"
+            "\n"
+            "def count_positives(nums: list[int]) -> int:\n"
+            "    count = 0\n"
+            "    for x in nums:\n"
+            "        if x > 0:\n"
+            "            count += 1\n"
+            "    return count\n"
+            "\n"
+            "\n"
+            "def countdown(start: int) -> list[int]:\n"
+            "    res = []\n"
+            "    curr = start\n"
+            "    while curr > 0:\n"
+            "        res.append(curr)\n"
+            "        curr -= 1\n"
+            "    return res\n"
+            "\n"
+            "\n"
+            "def first_multiple(nums: list[int], k: int) -> int | None:\n"
+            "    for x in nums:\n"
+            "        if x % k == 0:\n"
+            "            return x\n"
+            "    return None\n"
+        ),
+        "tests": [
+            {
+                "name": "sum_to_n sums 1..n inclusive",
+                "description": "Handles positive n, 1, and non-positive n.",
+                "code": (
+                    "assert sum_to_n(5) == 15\n"
+                    "assert sum_to_n(1) == 1\n"
+                    "assert sum_to_n(0) == 0\n"
+                    "assert sum_to_n(-3) == 0\n"
+                ),
+            },
+            {
+                "name": "count_positives counts strictly > 0",
+                "description": "Ignores zero and negative values.",
+                "code": (
+                    "assert count_positives([-2, 0, 3, 5, -1, 8]) == 3\n"
+                    "assert count_positives([]) == 0\n"
+                    "assert count_positives([0, -5]) == 0\n"
+                ),
+            },
+            {
+                "name": "countdown builds descending list to 1",
+                "description": "Counts down cleanly and handles <= 0.",
+                "code": (
+                    "assert countdown(4) == [4, 3, 2, 1]\n"
+                    "assert countdown(1) == [1]\n"
+                    "assert countdown(0) == []\n"
+                ),
+            },
+            {
+                "name": "first_multiple returns first match or None",
+                "description": "Stops at first element divisible by k.",
+                "code": (
+                    "assert first_multiple([5, 7, 12, 18], 3) == 12\n"
+                    "assert first_multiple([1, 2, 4], 5) is None\n"
+                    "assert first_multiple([], 2) is None\n"
+                ),
+            },
+        ],
+    },
+    {
+        "order": 4,
+        "slug": "functions-scope-return",
+        "title": "Functions: def, Defaults & Return Values",
+        "summary": "Defining reusable functions with def, default arguments, returning multiple values as tuples, and return vs print.",
+        "monograph": (
+            "Define a function with `def name(param1, param2):` followed by an indented body. Type hints like "
+            "`def add(a: int, b: int) -> int:` document expected types cleanly without enforcing runtime boilerplate.\n\n"
+            "**`return` vs `print`:** `print()` writes text to the console for debugging, while `return` sends a value "
+            "back to the caller (and exits the function immediately). Every DSA problem expects you to `return` the "
+            "answer—a function without a `return` statement automatically returns `None`.\n\n"
+            "Parameters can have **default values** (`def clamp(x, low=0, high=100):`) so callers may omit them. Python "
+            "functions can also return **multiple values** in one line (`return lo, hi`), which packs them into a tuple "
+            "that callers unpack with `lo, hi = min_and_max(nums)`."
+        ),
+        "comparison_note": (
+            "Key syntax mental model: Every NeetCode problem puts your function inside `class Solution:` with `self` as "
+            "the first parameter (`def twoSum(self, nums, target):`). Outside a class, standalone functions omit `self`. "
+            "Keep helper functions small and pure so your main algorithm stays easy to trace."
+        ),
+        "syntax_reference": (
+            "def clamp(val: int, low: int = 0, high: int = 100) -> int:\n"
+            "    if val < low:\n"
+            "        return low\n"
+            "    if val > high:\n"
+            "        return high\n"
+            "    return val\n"
+            "\n"
+            "clamp(120)          # 100 (uses defaults)\n"
+            "clamp(5, 10, 20)    # 10\n"
+            "\n"
+            "# Returning multiple values via tuple packing\n"
+            "def div_mod(a: int, b: int) -> tuple[int, int]:\n"
+            "    return a // b, a % b\n"
+            "\n"
+            "q, r = div_mod(17, 5)  # q=3, r=2\n"
+        ),
+        "xp": 40,
+        "starter_code": (
+            "def clamp(val: int, low: int = 0, high: int = 100) -> int:\n"
+            '    """Restrict val to the inclusive range [low, high]."""\n'
+            "    pass\n"
+            "\n"
+            "\n"
+            "def min_and_max(nums: list[int]) -> tuple[int, int]:\n"
+            '    """Return (smallest, largest) from non-empty list nums in a single pass."""\n'
+            "    pass\n"
+            "\n"
+            "\n"
+            "def apply_discount(price: float, pct: float = 10.0) -> float:\n"
+            '    """Return price reduced by pct percent (e.g., 100.0 with pct=10.0 -> 90.0)."""\n'
+            "    pass\n"
+            "\n"
+            "\n"
+            "def is_palindrome_basic(s: str) -> bool:\n"
+            '    """Return True if string s reads the same forward and backward (case-sensitive)."""\n'
+            "    pass\n"
+        ),
+        "solution_code": (
+            "def clamp(val: int, low: int = 0, high: int = 100) -> int:\n"
+            "    if val < low:\n"
+            "        return low\n"
+            "    if val > high:\n"
+            "        return high\n"
+            "    return val\n"
+            "\n"
+            "\n"
+            "def min_and_max(nums: list[int]) -> tuple[int, int]:\n"
+            "    lo = hi = nums[0]\n"
+            "    for x in nums[1:]:\n"
+            "        if x < lo:\n"
+            "            lo = x\n"
+            "        if x > hi:\n"
+            "            hi = x\n"
+            "    return lo, hi\n"
+            "\n"
+            "\n"
+            "def apply_discount(price: float, pct: float = 10.0) -> float:\n"
+            "    return price * (1.0 - pct / 100.0)\n"
+            "\n"
+            "\n"
+            "def is_palindrome_basic(s: str) -> bool:\n"
+            "    left, right = 0, len(s) - 1\n"
+            "    while left < right:\n"
+            "        if s[left] != s[right]:\n"
+            "            return False\n"
+            "        left += 1\n"
+            "        right -= 1\n"
+            "    return True\n"
+        ),
+        "tests": [
+            {
+                "name": "clamp respects defaults and custom bounds",
+                "description": "Tests default [0, 100] and explicit bounds.",
+                "code": (
+                    "assert clamp(50) == 50\n"
+                    "assert clamp(-5) == 0\n"
+                    "assert clamp(150) == 100\n"
+                    "assert clamp(5, 10, 20) == 10\n"
+                ),
+            },
+            {
+                "name": "min_and_max returns (min, max) tuple",
+                "description": "Handles single-element and negative lists.",
+                "code": (
+                    "assert min_and_max([3, 1, 9, -4, 7]) == (-4, 9)\n"
+                    "assert min_and_max([42]) == (42, 42)\n"
+                ),
+            },
+            {
+                "name": "apply_discount uses default 10% and custom pct",
+                "description": "Applies percentage discount accurately.",
+                "code": (
+                    "assert abs(apply_discount(100.0) - 90.0) < 1e-9\n"
+                    "assert abs(apply_discount(200.0, 25.0) - 150.0) < 1e-9\n"
+                    "assert abs(apply_discount(50.0, 0.0) - 50.0) < 1e-9\n"
+                ),
+            },
+            {
+                "name": "is_palindrome_basic checks symmetry",
+                "description": "Handles even, odd, single-char, and empty strings.",
+                "code": (
+                    'assert is_palindrome_basic("racecar") is True\n'
+                    'assert is_palindrome_basic("abba") is True\n'
+                    'assert is_palindrome_basic("hello") is False\n'
+                    'assert is_palindrome_basic("") is True\n'
+                ),
+            },
+        ],
+    },
+    {
+        "order": 5,
+        "slug": "lists-tuples-dicts-intro",
+        "title": "Core Containers: Lists, Tuples, Dicts & Sets",
+        "summary": "Building and querying Python's four workhorse collections: list, tuple, dict, and set.",
+        "monograph": (
+            "Nearly every DSA problem is built on Python's four built-in containers:\n\n"
+            "- **`list`** (`[1, 2, 3]`): ordered, mutable dynamic array. Read/write by 0-based index (`arr[0]`), grow at "
+            "the end with `arr.append(x)`, remove from the end with `arr.pop()`, measure length with `len(arr)`.\n"
+            "- **`tuple`** (`(1, 2)`): ordered, **immutable** sequence. Great for fixed pairs `(row, col)` and dictionary keys.\n"
+            "- **`dict`** (`{\"a\": 1}`): hash map storing `key -> value` pairs in O(1) average time. Read safely with "
+            "`d.get(k, 0)`, iterate pairs with `for k, v in d.items():`.\n"
+            "- **`set`** (`{1, 2, 3}` or `set()`): unordered unique collection with O(1) average membership checks (`x in seen`). "
+            "Note: `{}` creates an empty **dict**, never an empty set—always write `set()` for an empty set."
+        ),
+        "comparison_note": (
+            "Key syntax mental model: Watch the empty-brace trap—`{}` is an empty `dict`, while `set()` is an empty `set`. "
+            "Prefer `x in seen_set` (O(1)) over `x in my_list` (O(n)) whenever checking membership inside a loop. "
+            "Once you clear this lesson, Lessons 6–15 level up into Python's high-speed DSA toolkit."
+        ),
+        "syntax_reference": (
+            "# List (mutable dynamic array)\n"
+            "nums = [10, 20]\n"
+            "nums.append(30)            # [10, 20, 30]\n"
+            "top = nums.pop()           # 30\n"
+            "\n"
+            "# Tuple (immutable pair)\n"
+            "coord = (2, 5)\n"
+            "\n"
+            "# Dict (hash map)\n"
+            "counts = {}\n"
+            'counts["a"] = counts.get("a", 0) + 1\n'
+            "\n"
+            "# Set (unique items, O(1) lookup)\n"
+            "seen = set()\n"
+            "seen.add(10)\n"
+            "has_ten = 10 in seen       # True\n"
+        ),
+        "xp": 40,
+        "starter_code": (
+            "def word_lengths(words: list[str]) -> dict[str, int]:\n"
+            '    """Return a dict mapping each word to its length."""\n'
+            "    pass\n"
+            "\n"
+            "\n"
+            "def unique_sorted(nums: list[int]) -> list[int]:\n"
+            '    """Return a sorted list of the distinct integers in nums."""\n'
+            "    pass\n"
+            "\n"
+            "\n"
+            "def invert_dict(mapping: dict[str, int]) -> dict[int, str]:\n"
+            '    """Swap keys and values (assume all values in mapping are unique)."""\n'
+            "    pass\n"
+            "\n"
+            "\n"
+            "def common_elements(a: list[int], b: list[int]) -> list[int]:\n"
+            '    """Return a sorted list of distinct elements present in both a and b."""\n'
+            "    pass\n"
+        ),
+        "solution_code": (
+            "def word_lengths(words: list[str]) -> dict[str, int]:\n"
+            "    out: dict[str, int] = {}\n"
+            "    for w in words:\n"
+            "        out[w] = len(w)\n"
+            "    return out\n"
+            "\n"
+            "\n"
+            "def unique_sorted(nums: list[int]) -> list[int]:\n"
+            "    return sorted(set(nums))\n"
+            "\n"
+            "\n"
+            "def invert_dict(mapping: dict[str, int]) -> dict[int, str]:\n"
+            "    out: dict[int, str] = {}\n"
+            "    for k, v in mapping.items():\n"
+            "        out[v] = k\n"
+            "    return out\n"
+            "\n"
+            "\n"
+            "def common_elements(a: list[int], b: list[int]) -> list[int]:\n"
+            "    return sorted(set(a) & set(b))\n"
+        ),
+        "tests": [
+            {
+                "name": "word_lengths maps each word to len(word)",
+                "description": "Builds dictionary from word list including empty list.",
+                "code": (
+                    'assert word_lengths(["cat", "tree", ""]) == {"cat": 3, "tree": 4, "": 0}\n'
+                    "assert word_lengths([]) == {}\n"
+                ),
+            },
+            {
+                "name": "unique_sorted deduplicates and sorts",
+                "description": "Uses set deduplication plus sorted order.",
+                "code": (
+                    "assert unique_sorted([4, 2, 4, 1, 2, 3]) == [1, 2, 3, 4]\n"
+                    "assert unique_sorted([]) == []\n"
+                ),
+            },
+            {
+                "name": "invert_dict swaps keys and values",
+                "description": "Iterates .items() cleanly.",
+                "code": (
+                    'assert invert_dict({"a": 1, "b": 2}) == {1: "a", 2: "b"}\n'
+                    "assert invert_dict({}) == {}\n"
+                ),
+            },
+            {
+                "name": "common_elements intersects two lists",
+                "description": "Returns sorted unique intersection.",
+                "code": (
+                    "assert common_elements([1, 2, 2, 3], [2, 3, 4]) == [2, 3]\n"
+                    "assert common_elements([1, 2], [3, 4]) == []\n"
+                ),
+            },
+        ],
+    },
+    {
+        "order": 6,
         "slug": "pythonic-core-slicing",
         "title": "Pythonic Core & Slicing",
         "summary": "Negative indexing, step slicing, tuple unpacking, floor division semantics, and sentinel infinities.",
@@ -135,7 +750,7 @@ FORGE_LESSONS: list[dict[str, Any]] = [
         ],
     },
     {
-        "order": 2,
+        "order": 7,
         "slug": "comprehensions-iteration",
         "title": "Comprehensions & Iteration",
         "summary": "List/dict/set comprehensions, lazy generators with any/all/sum, and avoiding the 2-D shallow-copy trap.",
@@ -245,7 +860,7 @@ FORGE_LESSONS: list[dict[str, Any]] = [
         ],
     },
     {
-        "order": 3,
+        "order": 8,
         "slug": "strings-chars-ascii",
         "title": "Strings, Chars & ASCII",
         "summary": "String immutability, O(n) buffer joining, ord()/chr() arithmetic, and 26-slot frequency signatures.",
@@ -369,7 +984,7 @@ FORGE_LESSONS: list[dict[str, Any]] = [
         ],
     },
     {
-        "order": 4,
+        "order": 9,
         "slug": "hash-maps-sets",
         "title": "Hash Maps & Sets (`collections`)",
         "summary": "O(1) lookups with dict.get, defaultdict, Counter, set algebra, and hashable tuple keys.",
@@ -493,7 +1108,7 @@ FORGE_LESSONS: list[dict[str, Any]] = [
         ],
     },
     {
-        "order": 5,
+        "order": 10,
         "slug": "stacks-queues-deque",
         "title": "Stacks & Queues (`deque`)",
         "summary": "Using list as an O(1) stack, collections.deque for O(1) BFS queues, and monotonic stack patterns.",
@@ -626,7 +1241,7 @@ FORGE_LESSONS: list[dict[str, Any]] = [
         ],
     },
     {
-        "order": 6,
+        "order": 11,
         "slug": "heaps-priority-queues",
         "title": "Heaps & Priority Queues (`heapq`)",
         "summary": "Min-heaps via heapq, max-heap negation, O(n) heapify, and safe tuple tie-breaking.",
@@ -751,7 +1366,7 @@ FORGE_LESSONS: list[dict[str, Any]] = [
         ],
     },
     {
-        "order": 7,
+        "order": 12,
         "slug": "sorting-binary-search",
         "title": "Sorting & Binary Search (`bisect`)",
         "summary": "Stable Timsort with tuple keys, custom comparators, and bisect_left vs bisect_right invariants.",
@@ -879,7 +1494,7 @@ FORGE_LESSONS: list[dict[str, Any]] = [
         ],
     },
     {
-        "order": 8,
+        "order": 13,
         "slug": "classes-references-nodes",
         "title": "Classes, References & Nodes",
         "summary": "ListNode/TreeNode wiring, mutable default argument traps, object identity (is vs ==), and nonlocal.",
@@ -1045,7 +1660,7 @@ FORGE_LESSONS: list[dict[str, Any]] = [
         ],
     },
     {
-        "order": 9,
+        "order": 14,
         "slug": "recursion-memoization",
         "title": "Recursion, Memoization & Limits",
         "summary": "sys.setrecursionlimit, @lru_cache/@cache memoization, hashable DP keys, and backtracking push/pop.",
@@ -1174,7 +1789,7 @@ FORGE_LESSONS: list[dict[str, Any]] = [
         ],
     },
     {
-        "order": 10,
+        "order": 15,
         "slug": "big-o-python-costs",
         "title": "Big-O & Python Stdlib Costs",
         "summary": "Hidden O(n) operations in Python containers and how to refactor them into O(1) / O(n) solutions.",

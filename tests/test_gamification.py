@@ -372,21 +372,21 @@ def test_dag_unlocks_strict_and_free_roam(conn, registry: CurriculumRegistry) ->
     assert all(not a["unlocked"] for a in state0["acts"])
     assert all(not a["boss_unlocked"] for a in state0["acts"])
 
-    # 9/10 Forge lessons -> Act 1 still locked
-    for lesson in registry.forge_lessons[:9]:
+    # 14/15 Forge lessons -> Act 1 still locked
+    for lesson in registry.forge_lessons[:-1]:
         r = gamification.award_forge_completion(
             conn, registry, lesson["slug"], code="pass", today="2026-12-25"
         )
         assert r["unlocked_acts"] == []
-    state_9 = gamification.compute_campaign_state(conn, registry, today="2026-12-25")
-    assert state_9["forge"]["mastered"] is False
-    assert {a["slug"]: a for a in state_9["acts"]}["arrays-hashing"]["unlocked"] is False
+    state_14 = gamification.compute_campaign_state(conn, registry, today="2026-12-25")
+    assert state_14["forge"]["mastered"] is False
+    assert {a["slug"]: a for a in state_14["acts"]}["arrays-hashing"]["unlocked"] is False
 
-    # 10/10 Forge lessons -> Act 1 unlocks!
-    r10 = gamification.award_forge_completion(
-        conn, registry, registry.forge_lessons[9]["slug"], code="pass", today="2026-12-25"
+    # 15/15 Forge lessons -> Act 1 unlocks!
+    r15 = gamification.award_forge_completion(
+        conn, registry, registry.forge_lessons[-1]["slug"], code="pass", today="2026-12-25"
     )
-    assert r10["unlocked_acts"] == ["arrays-hashing"]
+    assert r15["unlocked_acts"] == ["arrays-hashing"]
     state_10 = gamification.compute_campaign_state(conn, registry, today="2026-12-25")
     acts_10 = {a["slug"]: a for a in state_10["acts"]}
     assert state_10["forge"]["mastered"] is True
@@ -444,40 +444,40 @@ def test_dag_unlocks_strict_and_free_roam(conn, registry: CurriculumRegistry) ->
 def test_rolling_7_day_sprint_quota_pace_and_overtime(
     conn, registry: CurriculumRegistry
 ) -> None:
-    # Day 1 fresh: 160 total, 0 completed, days_left=7 -> quota = ceil(160/7) = 23
+    # Day 1 fresh: 165 total (15 Forge + 150 NeetCode), 0 completed, days_left=7 -> quota = ceil(165/7) = 24
     s1 = gamification.compute_campaign_state(conn, registry, today="2026-12-25")["sprint"]
-    assert s1["total_units"] == 160
+    assert s1["total_units"] == 165
     assert s1["completed_units"] == 0
-    assert s1["remaining_units"] == 160
+    assert s1["remaining_units"] == 165
     assert s1["day_number"] == 1
     assert s1["days_left"] == 7
     assert s1["is_overtime"] is False
-    assert s1["daily_quota"] == 23
+    assert s1["daily_quota"] == 24
     assert s1["pace"] == "on_track"
     assert s1["next_unit"]["kind"] == "forge"
     assert s1["next_unit"]["slug"] == registry.forge_lessons[0]["slug"]
-    assert len(s1["today_mission"]) == 23
+    assert len(s1["today_mission"]) == 24
 
-    # Complete all 10 Forge lessons on Day 1 -> quota stays 23 (ceil((150+10)/7)), next_unit is Act 1 #1
+    # Complete all 15 Forge lessons on Day 1 -> quota stays 24 (ceil((150+15)/7)), next_unit is Act 1 #1
     _complete_all_forge(conn, registry, today="2026-12-25")
     s1_mid = gamification.compute_campaign_state(conn, registry, today="2026-12-25")["sprint"]
-    assert s1_mid["completed_units"] == 10
+    assert s1_mid["completed_units"] == 15
     assert s1_mid["remaining_units"] == 150
-    assert s1_mid["today_completed"] == 10
-    assert s1_mid["daily_quota"] == 23
-    assert len(s1_mid["today_mission"]) == 13
+    assert s1_mid["today_completed"] == 15
+    assert s1_mid["daily_quota"] == 24
+    assert len(s1_mid["today_mission"]) == 9
     assert s1_mid["next_unit"]["kind"] == "problem"
     assert s1_mid["next_unit"]["slug"] == registry.problems_for_act("arrays-hashing")[0]["slug"]
 
-    # Complete 14 more problems on Day 1 (total 24 > quota 23) -> pace = "ahead"
+    # Complete 14 more problems on Day 1 (total 29 > quota 24) -> pace = "ahead"
     _solve_n_in_act(conn, registry, "arrays-hashing", 9, today="2026-12-25")
     _solve_n_in_act(conn, registry, "two-pointers", 5, today="2026-12-25")
     s1_ahead = gamification.compute_campaign_state(conn, registry, today="2026-12-25")["sprint"]
-    assert s1_ahead["today_completed"] == 24
-    assert s1_ahead["daily_quota"] == 23
+    assert s1_ahead["today_completed"] == 29
+    assert s1_ahead["daily_quota"] == 24
     assert s1_ahead["pace"] == "ahead"
 
-    # Jump to Day 4 (2026-12-28) with still only 24 completed -> behind schedule
+    # Jump to Day 4 (2026-12-28) with still only 29 completed -> behind schedule
     # remaining=136, today_completed=0, days_left=4 -> daily_quota = ceil(136/4) = 34
     s4 = gamification.compute_campaign_state(conn, registry, today="2026-12-28")["sprint"]
     assert s4["day_number"] == 4

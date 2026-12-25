@@ -26,7 +26,7 @@ def test_health_endpoint(client: TestClient) -> None:
     resp = client.get("/api/health")
     assert resp.status_code == 200
     data = resp.json()
-    assert data == {"status": "ok", "problems_count": 150, "forge_count": 10}
+    assert data == {"status": "ok", "problems_count": 150, "forge_count": 15}
 
 
 def test_campaign_and_sprint_initial_state(client: TestClient) -> None:
@@ -38,7 +38,7 @@ def test_campaign_and_sprint_initial_state(client: TestClient) -> None:
     assert data["profile"]["level"] == 1
     assert data["profile"]["free_roam"] is False
     assert data["forge"]["unlocked"] is True
-    assert data["forge"]["total_count"] == 10
+    assert data["forge"]["total_count"] == 15
     assert data["forge"]["completed_count"] == 0
 
     assert len(data["acts"]) == 18
@@ -47,14 +47,14 @@ def test_campaign_and_sprint_initial_state(client: TestClient) -> None:
     assert act1["unlocked"] is False
     assert act1["boss_unlocked"] is False
 
-    assert data["sprint"]["total_units"] == 160
+    assert data["sprint"]["total_units"] == 165
     assert data["sprint"]["completed_units"] == 0
 
     sprint = client.get("/api/sprint")
     assert sprint.status_code == 200
     sdata = sprint.json()
     assert set(sdata.keys()) == {"sprint", "due_boss_recalls", "profile"}
-    assert sdata["sprint"]["total_units"] == 160
+    assert sdata["sprint"]["total_units"] == 165
     assert sdata["due_boss_recalls"] == []
     assert sdata["profile"]["xp"] == 0
 
@@ -67,7 +67,7 @@ def test_forge_list_detail_draft_and_idempotent_run(client: TestClient) -> None:
     list_resp = client.get("/api/forge")
     assert list_resp.status_code == 200
     lessons = list_resp.json()
-    assert len(lessons) == 10
+    assert len(lessons) == 15
     assert lessons[0]["slug"] == slug
     assert lessons[0]["completed"] is False
 

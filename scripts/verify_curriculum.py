@@ -114,8 +114,8 @@ def main(argv: list[str] | None = None) -> int:
     total_failed = 0
 
     if args.all:
-        if len(reg.forge_lessons) != 10:
-            print(f"[FAIL] Expected 10 Forge lessons, found {len(reg.forge_lessons)}")
+        if len(reg.forge_lessons) != 15:
+            print(f"[FAIL] Expected 15 Forge lessons, found {len(reg.forge_lessons)}")
             total_failed += 1
         if len(reg.problems) != 150:
             print(f"[FAIL] Expected 150 NeetCode problems, found {len(reg.problems)}")

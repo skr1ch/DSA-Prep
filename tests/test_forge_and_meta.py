@@ -25,16 +25,21 @@ _EMOJI_RE = re.compile(
 )
 
 EXPECTED_FORGE_LESSONS = [
-    (1, "pythonic-core-slicing", "Pythonic Core & Slicing"),
-    (2, "comprehensions-iteration", "Comprehensions & Iteration"),
-    (3, "strings-chars-ascii", "Strings, Chars & ASCII"),
-    (4, "hash-maps-sets", "Hash Maps & Sets (`collections`)"),
-    (5, "stacks-queues-deque", "Stacks & Queues (`deque`)"),
-    (6, "heaps-priority-queues", "Heaps & Priority Queues (`heapq`)"),
-    (7, "sorting-binary-search", "Sorting & Binary Search (`bisect`)"),
-    (8, "classes-references-nodes", "Classes, References & Nodes"),
-    (9, "recursion-memoization", "Recursion, Memoization & Limits"),
-    (10, "big-o-python-costs", "Big-O & Python Stdlib Costs"),
+    (1, "python-basics-variables", "Python Basics: Variables, Types & Operators"),
+    (2, "control-flow-conditionals", "Control Flow: if, elif, else & Booleans"),
+    (3, "loops-range-iteration", "Loops: for, while, range & Accumulation"),
+    (4, "functions-scope-return", "Functions: def, Defaults & Return Values"),
+    (5, "lists-tuples-dicts-intro", "Core Containers: Lists, Tuples, Dicts & Sets"),
+    (6, "pythonic-core-slicing", "Pythonic Core & Slicing"),
+    (7, "comprehensions-iteration", "Comprehensions & Iteration"),
+    (8, "strings-chars-ascii", "Strings, Chars & ASCII"),
+    (9, "hash-maps-sets", "Hash Maps & Sets (`collections`)"),
+    (10, "stacks-queues-deque", "Stacks & Queues (`deque`)"),
+    (11, "heaps-priority-queues", "Heaps & Priority Queues (`heapq`)"),
+    (12, "sorting-binary-search", "Sorting & Binary Search (`bisect`)"),
+    (13, "classes-references-nodes", "Classes, References & Nodes"),
+    (14, "recursion-memoization", "Recursion, Memoization & Limits"),
+    (15, "big-o-python-costs", "Big-O & Python Stdlib Costs"),
 ]
 
 EXPECTED_ACTS = [
@@ -76,7 +81,7 @@ def _walk_strings(obj):
 
 
 def test_forge_lessons_structure_and_order():
-    assert len(FORGE_LESSONS) == 10
+    assert len(FORGE_LESSONS) == 15
     required_keys = {
         "order",
         "slug",
@@ -267,15 +272,15 @@ def test_acts_meta_contains_no_emoji():
 def test_get_curriculum_methods_and_navigation():
     reg = get_curriculum(force_reload=True)
     assert isinstance(reg, CurriculumRegistry)
-    assert len(reg.forge_lessons) == 10
+    assert len(reg.forge_lessons) == 15
     assert len(reg.acts) == 18
 
     # Forge lookup & navigation
-    first_forge = reg.get_forge("pythonic-core-slicing")
+    first_forge = reg.get_forge("python-basics-variables")
     assert first_forge is not None and first_forge["order"] == 1
     assert reg.get_forge("nonexistent") is None
-    assert reg.prev_forge_slug("pythonic-core-slicing") is None
-    assert reg.next_forge_slug("pythonic-core-slicing") == "comprehensions-iteration"
+    assert reg.prev_forge_slug("python-basics-variables") is None
+    assert reg.next_forge_slug("python-basics-variables") == "control-flow-conditionals"
     assert reg.prev_forge_slug("big-o-python-costs") == "recursion-memoization"
     assert reg.next_forge_slug("big-o-python-costs") is None
     assert reg.next_forge_slug("nonexistent") is None
@@ -286,12 +291,12 @@ def test_get_curriculum_methods_and_navigation():
     assert act1 is not None and act1["order"] == 1
     assert reg.get_act("nonexistent") is None
 
-    # ordered_all_units starts with all 10 forge lessons tagged kind="forge"
+    # ordered_all_units starts with all 15 forge lessons tagged kind="forge"
     units = reg.ordered_all_units()
-    assert len(units) == 10 + len(reg.problems)
-    assert all(u["kind"] == "forge" for u in units[:10])
-    assert [u["slug"] for u in units[:10]] == [l["slug"] for l in reg.forge_lessons]
-    assert all(u["kind"] == "problem" for u in units[10:])
+    assert len(units) == 15 + len(reg.problems)
+    assert all(u["kind"] == "forge" for u in units[:15])
+    assert [u["slug"] for u in units[:15]] == [l["slug"] for l in reg.forge_lessons]
+    assert all(u["kind"] == "problem" for u in units[15:])
 
 
 def test_registry_synthetic_problems_ordering_and_validation():
@@ -326,8 +331,8 @@ def test_registry_synthetic_problems_ordering_and_validation():
     assert reg.prev_problem_slug("missing") is None
 
     units = reg.ordered_all_units()
-    assert len(units) == 13
-    assert [u["slug"] for u in units[10:]] == [
+    assert len(units) == 18
+    assert [u["slug"] for u in units[15:]] == [
         "contains-duplicate",
         "valid-anagram",
         "valid-palindrome",

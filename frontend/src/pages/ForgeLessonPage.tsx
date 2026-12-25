@@ -259,7 +259,11 @@ export function ForgeLessonPage() {
         <section className="cf-callout-box" aria-label="Language comparison">
           <div className="cf-callout-head">
             <ArrowLeftRight size={15} strokeWidth={1.75} aria-hidden="true" />
-            <span>Coming from C++ / Java / JS</span>
+            <span>
+              {lesson.order <= 5
+                ? "Beginner Syntax Mental Model"
+                : "Coming from C++ / Java / JS"}
+            </span>
           </div>
           <MarkdownView content={lesson.comparison_note} compact />
         </section>
