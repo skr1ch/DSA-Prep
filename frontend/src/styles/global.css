@@ -37,7 +37,7 @@ body {
 }
 
 a {
-  color: var(--cf-cobalt);
+  color: var(--cf-cobalt-ink);
   text-decoration: none;
   text-underline-offset: 0.2em;
 }
@@ -176,12 +176,12 @@ button:disabled {
 
 .cf-wordmark:hover {
   text-decoration: none;
-  color: var(--cf-cobalt);
-  background-color: rgba(29, 78, 216, 0.06);
+  color: var(--cf-cobalt-ink);
+  background-color: rgba(59, 130, 246, 0.12);
 }
 
 .cf-wordmark-icon {
-  color: var(--cf-cobalt);
+  color: var(--cf-cobalt-ink);
   flex-shrink: 0;
 }
 
@@ -208,7 +208,7 @@ button:disabled {
 }
 
 .cf-breadcrumb-link:hover {
-  color: var(--cf-cobalt);
+  color: var(--cf-cobalt-ink);
 }
 
 .cf-breadcrumb-current {
@@ -716,7 +716,7 @@ button:disabled {
 .cf-tab-pill[aria-selected="true"] {
   background-color: var(--cf-sheet);
   border-color: var(--cf-border);
-  color: var(--cf-cobalt);
+  color: var(--cf-cobalt-ink);
 }
 
 .cf-quickjump-list {
@@ -861,7 +861,7 @@ button:disabled {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 16px;
-  background-color: rgba(246, 245, 240, 0.94);
+  background-color: rgba(15, 17, 21, 0.92);
   border-bottom: 1px solid var(--cf-border);
   flex-shrink: 0;
   z-index: 5;
@@ -1002,8 +1002,8 @@ button:disabled {
 }
 
 .cf-node-card:hover {
-  border-color: var(--cf-cobalt);
-  box-shadow: 0 3px 10px rgba(24, 26, 31, 0.08);
+  border-color: var(--cf-cobalt-hover);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36);
   z-index: 4;
 }
 
@@ -1019,8 +1019,8 @@ button:disabled {
 }
 
 .cf-node-card[data-focus="true"] {
-  border-color: var(--cf-cobalt);
-  box-shadow: 0 0 0 1px var(--cf-cobalt), 0 3px 10px rgba(29, 78, 216, 0.12);
+  border-color: var(--cf-cobalt-hover);
+  box-shadow: 0 0 0 1px var(--cf-cobalt-hover), 0 4px 14px rgba(37, 99, 235, 0.24);
 }
 
 .cf-node-card[data-mastery="gold"] {
@@ -1029,13 +1029,13 @@ button:disabled {
 }
 
 .cf-node-card[data-related="incoming"] {
-  border-color: var(--cf-cobalt);
-  background-color: #F4F8FF;
+  border-color: var(--cf-cobalt-hover);
+  background-color: var(--cf-cobalt-surface);
 }
 
 .cf-node-card[data-related="outgoing"] {
   border-color: var(--cf-ochre);
-  background-color: #FFFBF0;
+  background-color: var(--cf-ochre-surface);
 }
 
 .cf-node-card[data-dimmed="true"] {
@@ -1268,8 +1268,8 @@ button:disabled {
 }
 
 .cf-mission-row:hover {
-  border-color: var(--cf-cobalt);
-  background-color: #F4F8FF;
+  border-color: var(--cf-cobalt-hover);
+  background-color: var(--cf-cobalt-surface);
 }
 
 .cf-mission-row[data-locked="true"] {
@@ -1338,7 +1338,7 @@ button:disabled {
 
 .cf-recall-launch:hover {
   background-color: var(--cf-ochre);
-  color: #FFFFFF;
+  color: #0F1115;
 }
 
 /* Compact Mastery Table */
@@ -1659,7 +1659,7 @@ button:disabled {
 }
 
 .cf-left-tab[aria-selected="true"] {
-  color: var(--cf-cobalt);
+  color: var(--cf-cobalt-ink);
   border-bottom-color: var(--cf-cobalt);
 }
 
@@ -2146,7 +2146,7 @@ button:disabled {
 
 .cf-console-tab:hover {
   color: var(--cf-ink);
-  background-color: rgba(24, 26, 31, 0.04);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .cf-console-tab[aria-selected="true"] {
@@ -2184,7 +2184,7 @@ button:disabled {
 
 .cf-console-busy {
   font-size: var(--cf-text-xs);
-  color: var(--cf-cobalt);
+  color: var(--cf-cobalt-ink);
 }
 
 .cf-telemetry-metric {
@@ -2321,7 +2321,7 @@ button:disabled {
 }
 
 .cf-reward-check {
-  color: var(--cf-green);
+  color: var(--cf-green-ink);
   flex-shrink: 0;
 }
 
@@ -2437,11 +2437,11 @@ button:disabled {
 }
 
 .cf-case-pill[data-passed="true"] svg {
-  color: var(--cf-green);
+  color: var(--cf-green-ink);
 }
 
 .cf-case-pill[data-passed="false"] svg {
-  color: var(--cf-red);
+  color: var(--cf-red-ink);
 }
 
 .cf-case-pill[aria-selected="true"] {
@@ -2591,7 +2591,7 @@ button:disabled {
 }
 
 .cf-strip-back:hover {
-  color: var(--cf-cobalt);
+  color: var(--cf-cobalt-ink);
   text-decoration: none;
 }
 
@@ -2667,7 +2667,7 @@ button:disabled {
   padding: 13px 15px;
   border-radius: var(--cf-radius-sm);
   border: 1px solid var(--cf-cobalt-border);
-  background-color: #F4F8FF;
+  background-color: var(--cf-cobalt-surface);
   color: var(--cf-ink);
 }
 
@@ -2711,12 +2711,12 @@ button:disabled {
 }
 
 .cf-check-pass {
-  color: var(--cf-green);
+  color: var(--cf-green-ink);
   flex-shrink: 0;
 }
 
 .cf-check-fail {
-  color: var(--cf-red);
+  color: var(--cf-red-ink);
   flex-shrink: 0;
 }
 
@@ -2782,7 +2782,7 @@ button:disabled {
 
 .cf-act-crumb-pill:hover {
   border-color: var(--cf-cobalt);
-  color: var(--cf-cobalt);
+  color: var(--cf-cobalt-ink);
   text-decoration: none;
 }
 
@@ -3034,7 +3034,7 @@ button:disabled {
 }
 
 .cf-back-link:hover {
-  color: var(--cf-cobalt);
+  color: var(--cf-cobalt-ink);
   text-decoration: none;
 }
 
@@ -3248,7 +3248,7 @@ button:disabled {
 .cf-view-tab[aria-selected="true"] {
   background-color: var(--cf-sheet);
   border-color: var(--cf-border);
-  color: var(--cf-cobalt);
+  color: var(--cf-cobalt-ink);
 }
 
 .cf-tab-count {
@@ -3301,7 +3301,7 @@ button:disabled {
 }
 
 .cf-problem-row:hover {
-  background-color: #F4F8FF;
+  background-color: var(--cf-cobalt-surface);
 }
 
 .cf-prob-title-cell {
@@ -3316,7 +3316,7 @@ button:disabled {
 }
 
 .cf-problem-row:hover .cf-prob-link {
-  color: var(--cf-cobalt);
+  color: var(--cf-cobalt-ink);
 }
 
 .cf-clean-inline {

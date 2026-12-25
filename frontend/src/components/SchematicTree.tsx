@@ -520,13 +520,13 @@ export function SchematicTree({ campaign }: SchematicTreeProps) {
                 const isHighlighted = isIncoming || isOutgoing;
                 const isDimmed = hoveredId !== null && !isHighlighted;
 
-                let stroke = edge.satisfied ? "#8A8F99" : "#C9C5BA";
+                let stroke = edge.satisfied ? "#5A6578" : "#323946";
                 let strokeWidth = edge.satisfied ? 1.5 : 1.25;
                 if (isIncoming) {
-                  stroke = "#1D4ED8";
+                  stroke = "#60A5FA";
                   strokeWidth = 2.25;
                 } else if (isOutgoing) {
-                  stroke = "#B45309";
+                  stroke = "#E5A032";
                   strokeWidth = 2.25;
                 }
 
@@ -550,7 +550,7 @@ export function SchematicTree({ campaign }: SchematicTreeProps) {
                       cx={edge.startX}
                       cy={edge.startY}
                       r={isHighlighted ? 3 : 2.25}
-                      fill={isHighlighted ? stroke : "#FCFBF8"}
+                      fill={isHighlighted ? stroke : "#191D24"}
                       stroke={stroke}
                       strokeWidth={1.25}
                     />

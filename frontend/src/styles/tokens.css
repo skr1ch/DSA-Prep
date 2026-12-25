@@ -1,47 +1,51 @@
 :root {
-  /* Core surfaces */
-  --cf-ground: #F6F5F0;
-  --cf-rail: #EAE8E0;
-  --cf-sheet: #FCFBF8;
-  --cf-sheet-hover: #F3F1EA;
-  --cf-sheet-recessed: #F0EEE6;
-  --cf-scrim: rgba(24, 26, 31, 0.34);
+  color-scheme: dark;
+
+  /* Core surfaces (Native Dark Drafting Studio) */
+  --cf-ground: #0F1115;
+  --cf-rail: #15181E;
+  --cf-sheet: #191D24;
+  --cf-sheet-hover: #212630;
+  --cf-sheet-recessed: #12151B;
+  --cf-scrim: rgba(6, 8, 12, 0.72);
 
   /* Structural rules */
-  --cf-border: #D6D3C9;
-  --cf-border-strong: #B7B3A6;
-  --cf-border-subtle: #E3E0D6;
+  --cf-border: #2A303C;
+  --cf-border-strong: #3B4354;
+  --cf-border-subtle: #202530;
 
-  /* Ink scale */
-  --cf-ink: #181A1F;
-  --cf-ink-secondary: #4E535E;
-  --cf-ink-muted: #5C616C;
-  --cf-ink-subtle: #767B86;
+  /* Ink scale (WCAG AA >= 4.5:1 on dark surfaces) */
+  --cf-ink: #EEF0F5;
+  --cf-ink-secondary: #B4BCC9;
+  --cf-ink-muted: #919AA9;
+  --cf-ink-subtle: #788296;
 
   /* Semantic accents */
-  --cf-cobalt: #1D4ED8;
-  --cf-cobalt-hover: #1E40AF;
-  --cf-cobalt-tint: #DBEAFE;
-  --cf-cobalt-ink: #1E3A8A;
-  --cf-cobalt-border: #93C5FD;
+  --cf-cobalt: #2563EB;
+  --cf-cobalt-hover: #3B82F6;
+  --cf-cobalt-tint: #172542;
+  --cf-cobalt-surface: #141E33;
+  --cf-cobalt-ink: #93C5FD;
+  --cf-cobalt-border: #2B4C8C;
 
-  --cf-ochre: #B45309;
-  --cf-ochre-hover: #92400E;
-  --cf-ochre-tint: #FEF3C7;
-  --cf-ochre-ink: #78350F;
-  --cf-ochre-border: #FCD34D;
+  --cf-ochre: #D98A1A;
+  --cf-ochre-hover: #E5A032;
+  --cf-ochre-tint: #2B2112;
+  --cf-ochre-surface: #221B11;
+  --cf-ochre-ink: #FCD34D;
+  --cf-ochre-border: #6E4D19;
 
-  --cf-green: #15803D;
-  --cf-green-hover: #166534;
-  --cf-green-tint: #DCFCE7;
-  --cf-green-ink: #14532D;
-  --cf-green-border: #86EFAC;
+  --cf-green: #16A34A;
+  --cf-green-hover: #15803D;
+  --cf-green-tint: #10261A;
+  --cf-green-ink: #86EFAC;
+  --cf-green-border: #1F5C38;
 
   --cf-red: #DC2626;
-  --cf-red-hover: #B91C1C;
-  --cf-red-tint: #FEE2E2;
-  --cf-red-ink: #991B1B;
-  --cf-red-border: #FCA5A5;
+  --cf-red-hover: #EF4444;
+  --cf-red-tint: #2C1417;
+  --cf-red-ink: #FCA5A5;
+  --cf-red-border: #7F1D1D;
 
   /* Typography */
   --cf-font-sans: "Public Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -62,10 +66,10 @@
   --cf-radius-md: 6px;
   --cf-radius-lg: 8px;
 
-  /* Elevation shadows (soft offset only for elevated overlays) */
-  --cf-shadow-sheet: 0 1px 2px rgba(24, 26, 31, 0.04);
-  --cf-shadow-popover: 0 6px 20px rgba(24, 26, 31, 0.11), 0 1px 3px rgba(24, 26, 31, 0.06);
-  --cf-shadow-modal: 0 16px 40px rgba(24, 26, 31, 0.18), 0 2px 8px rgba(24, 26, 31, 0.08);
+  /* Elevation shadows (soft dark offset only for elevated overlays) */
+  --cf-shadow-sheet: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --cf-shadow-popover: 0 10px 28px rgba(0, 0, 0, 0.52), 0 2px 6px rgba(0, 0, 0, 0.34);
+  --cf-shadow-modal: 0 20px 52px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.4);
 
   /* Transitions */
   --cf-ease: cubic-bezier(0.16, 1, 0.3, 1);
